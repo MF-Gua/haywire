@@ -6,6 +6,16 @@ from typing import TYPE_CHECKING, Callable
 
 if TYPE_CHECKING:                      # avoids circular imports
     from haywire.parsers.compose import ComposeFile
+    from haywire.parsers.spring import SpringConfig
+
+
+@dataclass
+class Project:
+    root: Path
+    compose: ComposeFile | None = None
+    spring: SpringConfig | None = None
+    issues: list[Finding] = field(default_factory=list)   # files that could not be parsed
+
 
 class Severity(IntEnum):
     INFO = 0

@@ -8,6 +8,7 @@ from ruamel.yaml.comments import CommentedMap, CommentedSeq
 from ruamel.yaml.error import YAMLError
 
 from haywire.models import Located, ParseError
+from haywire.parsers.yaml_utils import item_line as _item_line, key_line as _key_line
 
 LOOPBACK = {"127.0.0.1", "::1", "localhost"}
 
@@ -183,15 +184,3 @@ def split_image(ref: str) -> tuple[str, str | None]:
     return ref, None
 
 
-def _key_line(node: Any, key: Any) -> int | None:
-    try:
-        return node.lc.key(key)[0] + 1              # ruamel lines are 0-based
-    except (AttributeError, KeyError):
-        return None
-
-
-def _item_line(seq: Any, index: int) -> int | None:
-    try:
-        return seq.lc.item(index)[0] + 1
-    except (AttributeError, IndexError):
-        return None
