@@ -19,3 +19,10 @@ members = [
 dev = [
     "pytest>=9.2.0",
 ]
+
+[build-system]
+requires = ["uv_build>=0.8,<0.10"]
+build-backend = "uv_build"
+
+[project.scripts]
+haywire = "haywire.cli:app"
