@@ -37,8 +37,8 @@ def check(
 ) -> None:
     """Scan PATH and report findings. Exit code: 0 clean, 1 findings, 2 nothing to analyse."""
     project = load_project(path)
-    if project.compose is None and project.spring is None and not project.issues:
-        typer.echo("No supported files found (looked for Compose and Spring config files).", err=True)
+    if not project.has_inputs:
+        typer.echo("No supported files found (looked for Compose, Spring config and .env files).", err=True)
         raise typer.Exit(2)
 
     threshold = Severity[min_severity.name.upper()]

@@ -44,7 +44,7 @@ def unpinned_image(project: Project) -> list[Finding]:
     for svc in compose.services.values():
         if svc.image is None or not svc.image.value or "$" in svc.image.value:
             continue                      # ${VAR} images can't be judged statically
-        _, tag = split_image(svc.image.value)
+        name, tag = split_image(svc.image.value)
         if tag is None or tag == "latest":
             findings.append(Finding(
                 rule_id="HW501",
@@ -52,7 +52,7 @@ def unpinned_image(project: Project) -> list[Finding]:
                 message=f"Service '{svc.name}' uses '{svc.image.value}' without a pinned version",
                 file=compose.path,
                 line=svc.image.line,
-                fix="Pin a specific version, e.g. 'postgres:16'",
+                fix=f"Pin a specific version, e.g. '{name}:<version>'",
             ))
     return findings
 

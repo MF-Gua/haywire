@@ -3,6 +3,7 @@ from pathlib import Path
 from haywire.models import Finding, ParseError, Project, Severity
 from haywire.parsers.compose import parse_compose
 from haywire.parsers.spring import SpringConfig, find_config_files, parse_spring_file
+from haywire.parsers.gitinfo import find_env_files, git_tracked, load_gitignore
 
 COMPOSE_NAMES = ("compose.yaml", "compose.yml", "docker-compose.yaml", "docker-compose.yml")
 
@@ -32,5 +33,11 @@ def load_project(root: Path) -> Project:
                 spring.files.append(path)
             except ParseError as exc:
                 project.issues.append(_issue(exc))
+                
         project.spring = spring
+
+    project.env_files = find_env_files(root)
+    if project.env_files:
+        project.gitignore = load_gitignore(root)
+        project.git_tracked = git_tracked(root, [p.name for p in project.env_files])
     return project

@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Callable
 
 if TYPE_CHECKING:                      # avoids circular imports
+    from pathspec import GitIgnoreSpec
     from haywire.parsers.compose import ComposeFile
     from haywire.parsers.spring import SpringConfig
 
@@ -45,8 +46,14 @@ class Project:
     root: Path
     compose: ComposeFile | None = None
     spring: SpringConfig | None = None
-    issues: list[Finding] = field(default_factory=list)   # files that could not be parsed
+    env_files: list[Path] = field(default_factory=list)
+    gitignore: GitIgnoreSpec | None = None
+    git_tracked: set[str] | None = None            # None = unknown
+    issues: list[Finding] = field(default_factory=list)
 
+    @property
+    def has_inputs(self) -> bool:
+        return any((self.compose, self.spring, self.env_files, self.issues))
 
 class ParseError(Exception):
     def __init__(self, path: Path, message: str, line: int | None = None):
