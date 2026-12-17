@@ -1,0 +1,13 @@
+cat > .dockerignore << 'EOF'
+.git
+.venv
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+tests/
+dist/
+*.egg-info/
+.env
+.env.*
+EOF
