@@ -8,4 +8,4 @@ tests/
 dist/
 *.egg-info/
 .env
-.env.*
+.env.*s
